@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fidha &amp; Kabeer Wedding</title>
+<meta name="description" content="You are warmly invited to the wedding of Dr. Fidha Jasmine and Dr. Ahammadul Kabeer. Thursday, 24 December 2026, Taj Palace Convention Centre, Nariparambu.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fidha &amp; Kabeer Wedding">
+<meta property="og:title" content="Fidha &amp; Kabeer | Wedding Invitation">
+<meta property="og:description" content="Thursday, 24 December 2026 &middot; Taj Palace Convention Centre, Nariparambu. Join us to celebrate.">
+<meta property="og:url" content="https://fidha-kabeer.vercel.app/">
+<meta property="og:image" content="https://fidha-kabeer.vercel.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fidha and Kabeer wedding invitation, 24 December 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fidha &amp; Kabeer | Wedding Invitation">
+<meta name="twitter:description" content="Thursday, 24 December 2026 &middot; Taj Palace Convention Centre, Nariparambu.">
+<meta name="twitter:image" content="https://fidha-kabeer.vercel.app/og-image.jpg">
+<meta name="theme-color" content="#1f3358">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Cinzel:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -220,9 +236,7 @@ label{font-family:var(--label);font-size:9px;letter-spacing:.26em;color:var(--bl
 .choices label{font-size:9px;letter-spacing:.16em}
 h2{font-weight:300;letter-spacing:.04em}
 .families h2,.event h2,.rsvp h2,.wishes h2,.dua h2{font-size:clamp(30px,5vw,42px);color:var(--ink);line-height:1.25}
-.families h2{color:#fff}
 .families h2 em,.event h2 em,.rsvp h2 em,.wishes h2 em,.dua h2 em{color:var(--blue);font-style:italic}
-.families h2 em{color:#eaf2fc}
 .hero .bismillah,.gold-ar{font-family:var(--arabic);font-size:28px;line-height:1.3;color:var(--gold)}
 .gold-ar{color:#d3b274}
 .hero .tr{font-size:14px;color:var(--soft)}
@@ -283,9 +297,30 @@ footer{font-family:var(--label);font-size:8.5px}
 .hero .cta{margin-top:20px}
 .sound{top:calc(env(safe-area-inset-top) + 14px);right:14px;bottom:auto}
 @media (max-height:700px){.hero .date{margin-top:12px}.hero .cta{margin-top:12px;min-height:44px}}
+
+/* ---- hero scroll arrow, bolder date/time/location, one-line Arabic, footer credit ---- */
+.hero .scroll{display:grid;place-items:center;width:48px;height:48px;margin:20px auto 0;border-radius:50%;border:1px solid rgba(31,51,88,.45);background:rgba(255,255,255,.75);color:var(--navy);text-decoration:none;box-shadow:0 8px 20px rgba(31,51,88,.18);animation:nudge 2s ease-in-out infinite}
+.hero .scroll svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.hero .scroll{animation:none}}
+.hero .date{font-weight:600;color:#26405f}
+#gate .gdate{font-weight:600;color:#222c46}
+.dateboxes b{font-weight:600}
+.day{font-weight:500}
+.card .when{font-weight:600;color:#2f4c6e}
+.row strong{font-weight:600}
+.row span{font-weight:600;color:#4a5570}
+.card h3{font-weight:500}
+.marquee div{font-weight:500}
+.dua .ar{white-space:nowrap;overflow:visible;font-size:28px}
+footer p+p{margin-top:12px}
+footer .dev{letter-spacing:.22em}
+footer a{color:#d3b274;text-decoration:none;border-bottom:1px solid rgba(211,178,116,.6);padding-bottom:1px;font-weight:600}
+footer a:hover{color:#fff;border-color:#fff}
 </style>
 </head>
 <body>
+<audio id="music" src="song.mp3" loop preload="metadata"></audio>
 <canvas id="petals" aria-hidden="true"></canvas>
 <div id="gate" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
   <div class="gate-frame" aria-hidden="true"></div>
@@ -306,7 +341,7 @@ footer{font-family:var(--label);font-size:8.5px}
 
 <header class="hero" id="top">
   <div class="stage">
-  <video id="hero-video" src="hero-clouds-sound.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <video id="hero-video" src="hero-clouds.mp4" poster="hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
   <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Play music">
     <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
     <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
@@ -322,7 +357,7 @@ footer{font-family:var(--label);font-size:8.5px}
       <h1>Ahammadul Kabeer</h1>
     </div>
     <p class="date">Thursday &middot; 24 December 2026</p>
-    <a class="cta" href="#event">Join the celebration</a>
+    <a class="scroll" href="#verse" aria-label="Scroll down to the invitation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
   </div>
 </header>
 
@@ -474,7 +509,7 @@ footer{font-family:var(--label);font-size:8.5px}
     <p class="ins">&ldquo;Insha Allah&rdquo;</p>
   </div>
 </section>
-<footer>24 December 2026 &nbsp;&bull;&nbsp; Nariparambu</footer>
+<footer><p>24 December 2026 &nbsp;&bull;&nbsp; Nariparambu</p><p class="dev">Developed by <a href="https://sahilmuhd.com/" target="_blank" rel="noopener">Sahil</a></p></footer>
 
 <script src="config.js"></script>
 <script>
@@ -497,19 +532,22 @@ footer{font-family:var(--label);font-size:8.5px}
   // cover + sound
   var gate = $("gate"), hv = $("hero-video"), sb = $("sound");
   document.documentElement.style.overflow = "hidden";
+  var au = $("music"), want = false;
+  function setBtn(on){ sb.setAttribute("aria-pressed", on ? "true" : "false"); sb.setAttribute("aria-label", on ? "Mute music" : "Play music"); }
   function playSound(){
-    hv.muted = false; hv.volume = 0.8;
-    var p = hv.play(), ok = function(){ sb.setAttribute("aria-pressed","true"); sb.setAttribute("aria-label","Mute"); };
-    if(p && p.then){ p.then(ok, function(){ hv.muted = true; }); } else { ok(); }
+    want = true; au.volume = 0.7;
+    var p = au.play();
+    if(p && p.then){ p.then(function(){ setBtn(true); }, function(){ want = false; setBtn(false); }); } else { setBtn(true); }
   }
+  function stopSound(){ want = false; au.pause(); setBtn(false); }
   $("open").addEventListener("click", function(){
     gate.classList.add("gone"); document.documentElement.style.overflow = "";
     setTimeout(function(){ gate.style.display = "none"; }, 950);
     playSound();
   });
-  sb.addEventListener("click", function(){
-    if(sb.getAttribute("aria-pressed") === "true"){ hv.muted = true; sb.setAttribute("aria-pressed","false"); sb.setAttribute("aria-label","Play music"); }
-    else { playSound(); }
+  sb.addEventListener("click", function(){ if(au.paused){ playSound(); } else { stopSound(); } });
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){ au.pause(); } else if(want){ au.play().catch(function(){}); }
   });
 
   // RSVP -> Google Sheet (Apps Script web app)
@@ -583,6 +621,15 @@ footer{font-family:var(--label);font-size:8.5px}
       ok("Preview only: add your Firebase settings in config.js to save wishes for everyone.");
     }
   });
+
+  // keep the Arabic du'a on a single line at every width
+  var arEl = document.querySelector(".dua .ar");
+  function fitAr(){
+    if(!arEl) return; var max = 28, w = arEl.clientWidth; arEl.style.fontSize = max + "px";
+    while(arEl.scrollWidth > w && max > 12){ max -= 0.5; arEl.style.fontSize = max + "px"; }
+  }
+  fitAr(); addEventListener("resize", fitAr);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitAr); }
 
   // petals
   var c = $("petals"), x = c.getContext("2d"), W, H, P = [];
