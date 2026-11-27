@@ -1,7 +1,7 @@
 /* Fill these in after following SETUP.md. Leave empty to run in preview mode. */
 window.SITE_CONFIG = {
   // Google Apps Script web app URL (RSVPs are added as rows in your Google Sheet)
-  SHEETS_URL: "https://script.google.com/macros/s/AKfycbyqs39jOFs1hrIlEaTt_3QlxjVA5JycdJh9kZGE6rJQj5BaefqNP7i65ZH4PtstYCXS/exec",
+  SHEETS_URL: "https://script.google.com/macros/s/AKfycbzFHA4EQIwq759cHlOrIBEwJ0xtAgAJYiUX_L4pS_qwOqG4zlThu1B9IftlrKpZxcHE/exec",
 
   // Firebase web app settings (wishes are saved in Firestore and shown live on the site)
   FIREBASE: {

@@ -4,10 +4,11 @@ Upload index.html, config.js, hero-clouds-sound.mp4, hero-poster.jpg and gate-bg
 
 ## 1. RSVPs into Google Sheets
 1. Create a new Google Sheet.
-2. Extensions > Apps Script. Delete the sample code and paste the contents of apps-script.gs. Save.
+2. Extensions > Apps Script (open it from inside the Sheet). Delete the sample code and paste the contents of apps-script.gs. Save. If you made the script from script.google.com instead, paste the Sheet ID into SPREADSHEET_ID at the top.
 3. Deploy > New deployment > type Web app. Execute as: Me. Who has access: Anyone. Deploy and allow access.
 4. Copy the Web app URL and paste it as SHEETS_URL in config.js.
-5. Each RSVP now adds a row (time, name, attending, guests) to a tab named RSVP.
+5. Open the Web app URL in a browser. It should say "RSVP endpoint is working".
+6. Each RSVP now adds a row (time, name, attending, guests) to a tab named RSVP.
 If you change the script later, deploy a new version so the URL serves the change.
 
 ## 2. Wishes with Firebase
